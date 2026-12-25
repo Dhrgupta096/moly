@@ -209,18 +209,22 @@ export function parseDiff(diff: string): ChangedFile[] {
     else if (line.startsWith('@@')) inHunk = true
     else if (inHunk) {
       if (line.startsWith('+')) current.added.push(line.slice(1))
-    } else if (line.startsWith('--- a/')) current.path = line.slice('--- a/'.length)
-    else if (line.startsWith('+++ b/')) current.path = line.slice('+++ b/'.length)
+    } else if (/^(?:--- "?a|\+\+\+ "?b)\//.test(line)) current.path = pathOf(line.slice(4))
   }
   return files
 }
 
+// Git ends a name that has a space with a tab, and quotes one that has a quote or a backslash.
+function pathOf(name: string): string {
+  const plain = name.startsWith('"')
+    ? name.slice(1, -1).replace(/\\(.)/g, '$1')
+    : name.replace(/\t$/, '')
+  return plain.slice(2)
+}
+
 // "a/<path> b/<path>" of a file that kept its name; a binary file has no other header naming it.
 function samePath(names: string): string {
-  const half = (names.length - 1) / 2
-  const before = names.slice(0, half)
-  const after = names.slice(half + 1)
-  return before.slice(2) === after.slice(2) ? after.slice(2) : after.replace(/^b\//, '')
+  return pathOf(names.slice((names.length + 1) / 2))
 }
 
 export function stopEvent(
