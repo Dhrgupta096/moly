@@ -216,9 +216,8 @@ export function parseDiff(diff: string): ChangedFile[] {
 
 // Git ends a name that has a space with a tab, and quotes one that has a quote or a backslash.
 function pathOf(name: string): string {
-  const plain = name.startsWith('"')
-    ? name.slice(1, -1).replace(/\\(.)/g, '$1')
-    : name.replace(/\t$/, '')
+  const written = name.replace(/\t$/, '')
+  const plain = written.startsWith('"') ? written.slice(1, -1).replace(/\\(.)/g, '$1') : written
   return plain.slice(2)
 }
 

@@ -196,7 +196,7 @@ describe('changes', () => {
       '--- /dev/null',
       '+++ b/My App/.env\t',
       'diff --git "a/a \\"b\\"/.env" "b/a \\"b\\"/.env"',
-      '--- "a/a \\"b\\"/.env"',
+      '--- "a/a \\"b\\"/.env"\t',
       '+++ /dev/null',
       'diff --git "a/a \\"b\\"/server.key" "b/a \\"b\\"/server.key"',
       'Binary files /dev/null and "b/a \\"b\\"/server.key" differ'
